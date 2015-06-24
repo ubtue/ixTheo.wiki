@@ -18,4 +18,5 @@ Ordner für allgemeine Konfigurations-, Speicher- oder Datenbankdateien
     /var/lib/tuelib
 
 Ein VuFind-Modul für ixTheo-spezifische Anpassungen
+
     /usr/local/vufind/module/ixTheo
