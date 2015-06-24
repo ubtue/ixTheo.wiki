@@ -1,0 +1,1 @@
+Willkommen zum ixTheo Wiki!
