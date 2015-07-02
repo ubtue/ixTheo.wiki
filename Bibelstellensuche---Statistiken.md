@@ -2,7 +2,7 @@
 
 ## Eingabe des Queries
 
-Wenn ein User eine Anfrage startet, wird diese von VuFind verarbeitet. Dabei wird mit Hilfe eines `QueryBuilder`s ein `Query` generiert, die diese Anfrage für Solr beschreibt. Wegen der speziellen Behandlung der Bibelstellen wird bei ixTheo ein eigener `IxTheoQueryBuilder` genutzt, der die Anfrage als Biebelstelle zu interpretieren versucht und gegebenenfalls eine Bibelstellensuche anwirft:
+Wenn ein User eine Anfrage startet, wird diese von VuFind verarbeitet. Dabei wird mit Hilfe eines `QueryBuilder`s ein `Query` generiert, die diese Anfrage für Solr beschreibt. Wegen der speziellen Behandlung der Bibelstellen wird bei ixTheo ein eigener `IxTheoQueryBuilder` genutzt, der die Anfrage als Bibelstelle zu interpretieren versucht und gegebenenfalls eine Bibelstellensuche anwirft:
 
 >       $VUFIND_HOME/module/ixTheo/src/ixTheo/Search/Backend/Solr/IxTheoQueryBuilder.php
 
