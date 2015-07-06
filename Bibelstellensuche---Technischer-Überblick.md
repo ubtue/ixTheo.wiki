@@ -1,34 +1,32 @@
 #Überblick
 
-In MARC21 besteht z.T. die Möglichkeit, Bereiche behandelter Bibelstellen anzugeben. Dabei soll die Bibestellensuche der Identifikation von Überschneidungen dienen, d.h. die  Möglichkeit zur Verfügung stellen, ausgehend von einem angegebenen Bereich (z.B. Gen 1,5-17) alle Texte zu finden, die den Bereich vollständig oder in Teilen enthalten (z.B. Gen 1,1-20, Gen 1,7-12).
+In den MARC21-Datensätzen sind z.T. die im innerhalb des Textes behandelten Bibelstellen hinterlegt. Die  Bibestellensuche soll nun der Identifikation von Überschneidungen dienen, d.h. die  Möglichkeit zur Verfügung stellen, ausgehend von einem angegebenen Bereich (z.B. Gen 1,5-17) alle Texte zu finden, die den Bereich vollständig oder in Teilen enthalten (z.B. Gen 1,1-20, Gen 1,7-12).
 
-Dabei kann die Genauigkeit bis auf Versebene und sehr feingranular angegeben werden, wobei einzelne Verse zurch eine Punktnotation getrennt werden können (z.B. Gen 1,1-3.4-5.7.9 umfasst Gen 1,1-3, Gen 1,4-5 und die Verse 7. und 9). Innerhalb eines Buches können vollständige Kapitelabschnitte durch eine Kommanotation angegeben werden (z.B. Gen 1-7, Gen 1,2-7,5).
-
-
-Als Maß der Überschneidung (Scoring) wird die Summe der minimalen Abstände der Eingabe-Ranges zu den Ranges eines Ergebnisses genutzt.
-
-
-# Scoring
+Dabei kann die Genauigkeit bis auf Versebene angegeben werden, wobei einzelne Verse zurch eine Punktnotation getrennt werden können (z.B. Gen 1,1-3.4-5.7.9 umfasst Gen 1,1-3, Gen 1,4-5 und die Verse 7. und 9). Innerhalb eines Buches können vollständige Kapitelabschnitte durch eine Kommanotation angegeben werden (z.B. Gen 1-7, Gen 1,2-7,5).
 
 
 
+Als Maß der Überschneidung (Scoring) wird die Summe der minimalen Abstände der Eingabe-Ranges zu den Ranges eines Ergebnisses genutzt, d.h. für jedes Abfrageteilintervall wird der Absolutbetrag der Summe der Differenzen linken und rechten Endpunkte bestimmt. 
 
 
+![Image showing scoring](https://cloud.githubusercontent.com/assets/13135579/8517704/9f511586-23c3-11e5-8d42-bcfe761cb695.png)
+
+<!-- # Scoring -->
 
 
 #Anpassungen vufind
-Durch die Ersetzung des Standard-SOLR-Query-Builders durch `$VUFIND_HOME/module/ixTheo/src/ixTheo/Search/Backend/Solr/IxTheoQueryBuilder.php` wird im Falle der Erkennung einer Bibelstelle die Anfrage so angepasst, dass bei der Verarbeitung in SOLR der BibleRangeParser aufgerufen wird. Andernfalls wird die Anfrage unverändert an SOLR durchgereicht. Hierfür war neben der Erstellung der Klasse IxTheoQueryBuilder das Hinzufügen von `IxTheoSolrDefaultBackendFactory.php`in `module/VuFind/config/module.config.php`
+Durch die Ersetzung des Standard-Solr-Query-Builders durch `$VUFIND_HOME/module/ixTheo/src/ixTheo/Search/Backend/Solr/IxTheoQueryBuilder.php` wird im Falle der Erkennung einer Bibelstelle die Anfrage so angepasst, dass bei der Verarbeitung in Solr der BibleRangeParser aufgerufen wird. Andernfalls wird die Anfrage unverändert an SOLR durchgereicht. Hierfür war neben der Erstellung der Klasse IxTheoQueryBuilder das Hinzufügen von `IxTheoSolrDefaultBackendFactory.php`in `module/VuFind/config/module.config.php` notwendig.
 
 
 
-##
+<!-- ##
 
 
 
-Wenn ein User eine Anfrage startet, wird diese von VuFind verarbeitet.
+Wenn ein User eine Anfrage startet, wird diese von VuFind verarbeitet. -->
 
 #Verarbeitung in Solr
-In die vufind-eigene SOLR-Umgebung wurde ein zusätzliches Parserplugin integriert ($VUFIND_HOME/solr/lib/BibleRangeParser-x.x.x.jar). 
+In die vufind-eigene Solr-Umgebung wurde ein zusätzliches Parserplugin integriert ($VUFIND_HOME/solr/lib/BibleRangeParser-x.x.x.jar). 
 
 ## Anpassungen
 
