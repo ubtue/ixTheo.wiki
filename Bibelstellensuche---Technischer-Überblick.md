@@ -14,7 +14,7 @@ Als Maß der Überschneidung (Scoring) wird die Summe der minimalen Abstände de
 <!-- # Scoring -->
 
 
-#Anpassungen vufind
+#Anpassungen VuFind
 Durch die Ersetzung des Standard-Solr-Query-Builders durch `$VUFIND_HOME/module/ixTheo/src/ixTheo/Search/Backend/Solr/IxTheoQueryBuilder.php` wird im Falle der Erkennung einer Bibelstelle die Anfrage so angepasst, dass bei der Verarbeitung in Solr der BibleRangeParser aufgerufen wird. Andernfalls wird die Anfrage unverändert an SOLR durchgereicht. Hierfür war neben der Erstellung der Klasse IxTheoQueryBuilder das Hinzufügen von `IxTheoSolrDefaultBackendFactory.php`in `module/VuFind/config/module.config.php` notwendig.
 
 
